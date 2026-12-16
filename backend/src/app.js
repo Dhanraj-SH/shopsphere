@@ -1,4 +1,6 @@
 import express from 'express';
+import errorMiddleware from './middleware/errorMiddleware.js';
+import notFoundMiddleware from './middleware/notFoundMiddleware.js';
 
 const app = express();
 
@@ -10,14 +12,7 @@ app.get('/api/health', (_req, res) => {
     });
 });
 
-app.use((_req, res) => {
-    res.status(404).json({ error: 'Route not found' });
-});
-
-app.use((err, _req, res, _next) => {
-    res.status(err.status || 500).json({
-        error: err.message
-    });
-});
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);
 
 export default app;
