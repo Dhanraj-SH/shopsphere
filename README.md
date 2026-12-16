@@ -22,6 +22,11 @@ The API runs on `http://localhost:3000` by default.
 | Endpoint | Method | Success | Purpose |
 |---|---|---:|---|
 | `/api/health` | GET | 200 | API liveness check |
+| `/api/products` | GET | 200 | List active products |
+| `/api/products/:id` | GET | 200 | Get an active product |
+| `/api/products` | POST | 201 | Create a product |
+| `/api/products/:id` | PATCH | 200 | Update a product |
+| `/api/products/:id` | DELETE | 204 | Delete a product |
 | Unknown route | Any | 404 | JSON not-found response |
 
 Example:

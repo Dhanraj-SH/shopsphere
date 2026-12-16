@@ -79,10 +79,10 @@ React  →  Express app  →  Route  →  Middleware  →  Controller  →  Mode
 | Layer | Responsibility | Must not |
 |---|---|---|
 | `routes/` | Map method + path → middleware → controller | Contain queries or logic |
-| `middleware/` | Auth, admin check, validation, 404, errors | Contain feature logic |
+| `middleware/` | Auth, admin check, validation, ObjectId checks, 404, errors | Contain feature logic |
 | `controllers/` | Read the request, call statics, send success or not-found responses | Contain raw queries |
 | `models/` | Schema, validation, indexes, **statics**, **instance methods** | Touch `req` or `res` |
-| `utils/` | `generateToken`, `validateObjectId` | Contain domain logic |
+| `utils/` | `isObject`, `generateToken` | Contain domain logic |
 
 ### The "no repositories" style: five rules
 
@@ -115,8 +115,8 @@ shopsphere/
 │   │   ├── controllers/   (one controller per route file)
 │   │   ├── models/        User, Product, Cart, Order, StockSubscription, Notification
 │   │   ├── middleware/    authMiddleware, adminMiddleware, validateMiddleware,
-│   │   │                  rateLimiters, notFoundMiddleware, errorMiddleware
-│   │   ├── utils/         generateToken, validateObjectId
+│   │   │                  validateObjectId, rateLimiters, notFoundMiddleware, errorMiddleware
+│   │   ├── utils/         isObject, generateToken
 │   │   ├── scripts/       seedAdmin.js, seedProducts.js
 │   │   ├── app.js         Express setup; exports app (does not listen)
 │   │   └── server.js      Connect DB, start listening

@@ -1,6 +1,7 @@
 import express from 'express';
 import errorMiddleware from './middleware/errorMiddleware.js';
 import notFoundMiddleware from './middleware/notFoundMiddleware.js';
+import productRoutes from './routes/productRoutes.js';
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.get('/api/health', (_req, res) => {
     });
 });
 
+app.use('/api/products', productRoutes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
