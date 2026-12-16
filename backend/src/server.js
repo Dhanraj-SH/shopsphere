@@ -1,8 +1,10 @@
 import app from "./app.js";
+import { connectDatabase } from "./config/database.js";
 import { env } from "./config/env.js";
 
 const startServer = async () => {
-
+    await connectDatabase();
+    
     const server = app.listen(env.PORT, '0.0.0.0', () => {
         console.log(`Server running in port ${env.PORT}`);
     });
