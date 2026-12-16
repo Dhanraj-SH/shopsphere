@@ -824,7 +824,7 @@ Each week ends with a **deliverable**, a **Git commit/tag**, and passing **exit 
 ## 13. Progress tracker
 
 - [x] Week 1: Setup, Express foundation, DB design
-- [ ] Week 2: MongoDB, Mongoose, utilities, product CRUD
+- [x] Week 2: MongoDB, Mongoose, utilities, product CRUD
 - [ ] Week 3: Search, filters, sorting, pagination
 - [ ] Week 4: Authentication and authorization
 - [ ] Week 5: Validation and security

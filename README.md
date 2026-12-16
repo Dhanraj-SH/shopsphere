@@ -18,6 +18,7 @@ npm run dev
 ```
 
 The API runs on `http://localhost:3000` by default.
+After configuring a reachable MongoDB database in `backend/.env`, run `npm run seed` from `backend/` to insert the sample products. Existing products with the same names are left unchanged.
 
 | Endpoint | Method | Success | Purpose |
 |---|---|---:|---|
@@ -163,3 +164,31 @@ All collections have `_id`, `createdAt`, and `updatedAt` timestamps.
 | Notification | `{ user, createdAt: -1, _id: -1 }` | Paginated inbox |
 | Notification | `{ user, isRead, createdAt: -1 }` | Inbox filtering and unread count |
 | Notification | `{ subscription }` unique partial | Idempotent restock notifications |
+
+## Week 2 concepts
+
+### Express 5 async error propagation
+
+If an async route handler throws or its promise rejects, Express 5 forwards that error to error-handling middleware. Controllers can use `async`/`await` directly; a separate async-wrapper helper is not required.
+
+### Centralized error handling
+
+Controllers handle expected outcomes such as a missing product with a `404`. Unexpected errors are forwarded to the final error middleware, which chooses a safe status and response. This avoids repeating error-response logic and prevents internal details from being exposed to clients.
+
+### `lean()` and field projection
+
+`lean()` makes read-only Mongoose queries return plain JavaScript objects instead of full Mongoose documents. Projection selects only the fields needed by a response:
+
+```js
+const products = await Product.find({ isActive: true })
+  .select('name price category')
+  .lean();
+```
+
+This can reduce processing and avoid returning unnecessary data. Use it when document methods and change tracking are not needed.
+
+### Schema, model, and document
+
+- **Schema:** Defines a collection's fields, validation, indexes, and methods.
+- **Model:** The Mongoose interface compiled from a schema; it queries and writes the collection.
+- **Document:** One record created or loaded through a model, with the schema's validation and instance methods.
