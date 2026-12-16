@@ -112,7 +112,7 @@ All collections have `_id`, `createdAt`, and `updatedAt` timestamps.
 | Collection | Key fields | Rules |
 |---|---|---|
 | User | `name`, `email`, `password`, `role` | Email is unique and lowercased; password is hashed and excluded by default; role is `customer` or `admin` |
-| Product | `name`, `description`, `price`, `category`, `imageUrl`, `stock`, `isActive` | Price and stock cannot be negative; `isActive=false` archives a product |
+| Product | `name`, `description`, `price`, `category`, `imageUrl`, `stock`, `isActive` | Category must be `Electronics`, `Clothing`, `Home & Kitchen`, `Books`, `Beauty`, or `Sports & Outdoors`; price and stock cannot be negative; `isActive=false` archives a product |
 | Cart | `user`, `items[]` | One cart per user; items embed product references and quantities |
 | CartItem | `product`, `quantity` | Stored inside Cart; quantity is an integer greater than or equal to 1 |
 | Order | `user`, `items[]`, `shippingAddress`, totals, `status` | Totals and items are server-computed; items snapshot product name and price |

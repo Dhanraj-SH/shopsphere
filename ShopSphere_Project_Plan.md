@@ -80,14 +80,14 @@ React  →  Express app  →  Route  →  Middleware  →  Controller  →  Mode
 |---|---|---|
 | `routes/` | Map method + path → middleware → controller | Contain queries or logic |
 | `middleware/` | Auth, admin check, validation, 404, errors | Contain feature logic |
-| `controllers/` | Read the request, call statics, throw `ApiError`, send the response | Contain raw queries |
+| `controllers/` | Read the request, call statics, send success or not-found responses | Contain raw queries |
 | `models/` | Schema, validation, indexes, **statics**, **instance methods** | Touch `req` or `res` |
-| `utils/` | `asyncHandler`, `ApiError`, `generateToken`, `validateObjectId` | Contain domain logic |
+| `utils/` | `generateToken`, `validateObjectId` | Contain domain logic |
 
 ### The "no repositories" style: five rules
 
 1. **Statics take plain values** (`userId`, `productId`, options), never `req`.
-2. **Statics return `null` for "not found"**; the controller throws `ApiError(404)`.
+2. **Statics return `null` for "not found"**; the controller responds with `404`.
 3. **Ownership lives in the query filter**: `findOne({ _id, user: userId })`, so other people's data does not exist for you (prevents IDOR/BOLA).
 4. **Use atomic operations** (`$inc`, `findOneAndUpdate`, unique indexes) instead of read, check, write.
 5. **Static or instance?** If you already hold the document, use an instance method; otherwise use a static.
@@ -116,7 +116,7 @@ shopsphere/
 │   │   ├── models/        User, Product, Cart, Order, StockSubscription, Notification
 │   │   ├── middleware/    authMiddleware, adminMiddleware, validateMiddleware,
 │   │   │                  rateLimiters, notFoundMiddleware, errorMiddleware
-│   │   ├── utils/         asyncHandler, ApiError, generateToken, validateObjectId
+│   │   ├── utils/         generateToken, validateObjectId
 │   │   ├── scripts/       seedAdmin.js, seedProducts.js
 │   │   ├── app.js         Express setup; exports app (does not listen)
 │   │   └── server.js      Connect DB, start listening
@@ -234,7 +234,7 @@ All collections also have `_id`, `createdAt`, and `updatedAt` (Mongoose timestam
 | name | String | yes | | Trimmed |
 | description | String | yes | | |
 | price | Number | yes | | ≥ 0 |
-| category | String | yes | | Trimmed |
+| category | String | yes | | One of: `Electronics`, `Clothing`, `Home & Kitchen`, `Books`, `Beauty`, `Sports & Outdoors` |
 | imageUrl | String | no | | |
 | stock | Number | no | 0 | Integer ≥ 0 |
 | isActive | Boolean | no | true | `false` = archived (soft delete) |
@@ -601,10 +601,10 @@ Each week ends with a **deliverable**, a **Git commit/tag**, and passing **exit 
 |---|---|
 | Create the database; `config/database.js`; connect before listening | None |
 | `Product` model: validation, timestamps, indexes, `findByCategory` static, `isInStock` instance method | |
-| `ApiError`, `asyncHandler`, `notFoundMiddleware`, `errorMiddleware`, `validateObjectId` | |
+| `notFoundMiddleware`, `errorMiddleware`, `validateObjectId` | |
 | `productRoutes` + `productController`: list, get one, create, update, delete (admin protection comes in Week 4) | |
 | Seed script with 20–30 sample products | |
-| **Backend concepts:** async error propagation, `lean()` and field projection, why error handling is centralized | |
+| **Backend concepts:** Express 5 async error propagation, `lean()` and field projection, why error handling is centralized | |
 
 **Deliverable:** Product CRUD working through route → controller → model.
 **Exit checks:** [ ] Routes contain no queries. [ ] Invalid data and invalid IDs return clean errors. [ ] You can trace a request across all layers. [ ] You can explain schema vs model vs document.
