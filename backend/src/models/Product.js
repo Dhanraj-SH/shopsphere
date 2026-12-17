@@ -1,5 +1,14 @@
 import mongoose from 'mongoose';
 
+export const PRODUCT_CATEGORIES = [
+    'Electronics',
+    'Clothing',
+    'Home & Kitchen',
+    'Books',
+    'Beauty',
+    'Sports & Outdoors'
+];
+
 const productSchema = new mongoose.Schema(
     {
         name: {
@@ -23,14 +32,7 @@ const productSchema = new mongoose.Schema(
             type: String,
             required: true,
             trim: true,
-            enum: [
-                'Electronics',
-                'Clothing',
-                'Home & Kitchen',
-                'Books',
-                'Beauty',
-                'Sports & Outdoors'
-            ]
+            enum: PRODUCT_CATEGORIES
         },
 
         imageUrl: {
@@ -63,14 +65,6 @@ productSchema.index({ category: 1, price: 1 });
 
 productSchema.index({ isActive: 1, createdAt: -1, _id: -1});
 
-productSchema.statics.findByCategory = function (category) {
-    return this.find({ category, isActive: true });
-};
-
-productSchema.statics.getProductList = function () {
-    return this.find({ isActive: true }).sort({ createdAt: -1, _id: -1 });
-};
-
 productSchema.statics.getProductById = function (productId) {
     return this.findOne({ _id: productId, isActive: true });
 };
@@ -89,6 +83,59 @@ productSchema.statics.updateProduct = function (productId, productData) {
 
 productSchema.statics.deleteProduct = function (productId) {
     return this.findOneAndDelete({ _id: productId, isActive: true });
+};
+
+productSchema.statics.searchProducts = async function (filters) {
+    const query = { isActive: true };
+
+    if (filters.keyword) {
+        query.$text = { $search: filters.keyword };
+    }
+
+    if (filters.category) {
+        query.category = filters.category;
+    }
+
+    if (filters.minPrice !== undefined || filters.maxPrice !== undefined) {
+        query.price = {};
+
+        if (filters.minPrice !== undefined) {
+            query.price.$gte = filters.minPrice;
+        }
+
+        if (filters.maxPrice !== undefined) {
+            query.price.$lte = filters.maxPrice;
+        }
+    }
+
+    let sortOption;
+
+    if (filters.sort === 'price_asc') {
+        sortOption = { price: 1, _id: 1 };
+    } else if (filters.sort === 'price_desc') {
+        sortOption = { price: -1, _id: -1 };
+    } else {
+        sortOption = { createdAt: -1, _id: -1 };
+    }
+
+    const skip = (filters.page - 1) * filters.limit;
+
+    const [products, total] = await Promise.all([
+        this.find(query)
+            .sort(sortOption)
+            .skip(skip)
+            .limit(filters.limit)
+            .lean(),
+        this.countDocuments(query)
+    ]);
+
+    return {
+        products,
+        total,
+        page: filters.page,
+        limit: filters.limit,
+        pages: Math.ceil(total / filters.limit)
+    };
 };
 
 productSchema.methods.isInStock = function () {

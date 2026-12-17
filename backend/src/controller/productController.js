@@ -9,9 +9,18 @@ const pickProductFields = (body) => Object.fromEntries(
         .map((field) => [field, body[field]])
 );
 
-export const getProducts = async (_req, res) => {
-    const products = await Product.getProductList();
-    res.status(200).json({ data: products });
+export const getProducts = async (req, res) => {
+    const result = await Product.searchProducts(req.validatedQuery);
+
+    res.status(200).json({
+        data: result.products,
+        pagination: {
+            total: result.total,
+            page: result.page,
+            pages: result.pages,
+            limit: result.limit
+        }
+    });
 };
 
 export const getProductById = async (req, res) => {
