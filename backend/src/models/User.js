@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import bcrypt from 'bcrypt';
 
 const userSchema = new mongoose.Schema(
     {
@@ -21,6 +22,7 @@ const userSchema = new mongoose.Schema(
         password: {
             type: String,
             required: true,
+            minlength: 8,
             select: false
         },
 
@@ -33,7 +35,33 @@ const userSchema = new mongoose.Schema(
         timestamps: true
     }
 );
- 
+
+userSchema.pre('save', async function () {
+    if(!this.isModified('password')) return;
+    this.password = await bcrypt.hash(this.password, 12);
+});
+
+userSchema.methods.comparePassword = function (password) {
+    return bcrypt.compare(password, this.password);
+};
+
+userSchema.statics.checkUserExists = function (email) {
+    return this.exists({ email: email.toLowerCase().trim() });
+};
+
+userSchema.statics.findByEmailWithPassword = function (email) {
+    return this.findOne({ email: email.toLowerCase().trim() }).select('+password');
+};
+
+userSchema.statics.createUser = function (name, email, password) {
+    return this.create({
+        name,
+        email: email.toLowerCase().trim(),
+        password,
+        role: 'customer'
+    });
+};
+
 const User = mongoose.model("User", userSchema);
 
 export default User;

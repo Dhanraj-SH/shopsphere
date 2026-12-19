@@ -3,6 +3,7 @@ import compression from 'compression';
 import errorMiddleware from './middleware/errorMiddleware.js';
 import notFoundMiddleware from './middleware/notFoundMiddleware.js';
 import productRoutes from './routes/productRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/products', productRoutes);
+app.use('/api/auth', userRoutes);
 app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
