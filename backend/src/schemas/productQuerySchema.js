@@ -16,21 +16,4 @@ const productQuerySchema = z.object({
     { message: 'minPrice cannot be greater than maxPrice', path: ['price'] }
 );
 
-const validateProductQuery = (req, res, next) => {
-    const parsed = productQuerySchema.safeParse(req.query);
-
-    if (!parsed.success) {
-        return res.status(400).json({
-            error: 'Invalid query parameters',
-            details: parsed.error.issues.map((issue) => ({
-                field: issue.path.join('.'),
-                message: issue.message
-            }))
-        });
-    }
-
-    req.validatedQuery = parsed.data;
-    next();
-};
-
-export default validateProductQuery;
+export default productQuerySchema;
