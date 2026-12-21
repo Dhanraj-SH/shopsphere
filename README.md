@@ -8,7 +8,7 @@ ShopSphere is a 12-week full-stack commerce learning project built with React an
 
 - Node.js and npm
 
-### Backend -
+### Backend
 
 ```powershell
 cd backend
