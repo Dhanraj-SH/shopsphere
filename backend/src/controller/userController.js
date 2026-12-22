@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import generateToken from '../utils/generateToken.js';
 
 export const register = async (req, res, next) => {
     try {
@@ -21,6 +22,37 @@ export const register = async (req, res, next) => {
                 name: user.name,
                 email: user.email,
                 role: user.role
+            }
+        });
+    } catch (error) {
+        next(error);
+    }
+};
+
+export const login = async (req, res, next) => {
+    try {
+        const { email, password } = req.validatedBody;
+
+        const user = await User.findByEmailWithPassword(email);
+
+        if (!user || !(await user.comparePassword(password))) {
+            return res.status(401).json({
+                error: 'Invalid email or password'
+            });
+        }
+
+        const token = generateToken(user);
+
+        res.status(200).json({
+            message: 'Login successful',
+            data: {
+                token,
+                user: {
+                    id: user._id,
+                    name: user.name,
+                    email: user.email,
+                    role: user.role
+                }
             }
         });
     } catch (error) {

@@ -3,7 +3,9 @@ import { z } from 'zod';
 
 const envSchema = z.object({
     PORT: z.coerce.number().int().positive(),
-    MONGO_URI: z.string().min(1)
+    MONGO_URI: z.string().min(1),
+    JWT_SECRET: z.string().min(32),
+    JWT_EXPIRES_IN: z.string().default('1d')
 });
 
 const parsed = envSchema.safeParse(process.env);
