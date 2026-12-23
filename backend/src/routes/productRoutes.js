@@ -1,5 +1,7 @@
 import { Router } from 'express';
 import { createProduct, deleteProduct, getProductById, getProducts, updateProduct } from '../controller/productController.js';
+import adminMiddleware from '../middleware/adminMiddleware.js';
+import authMiddleware from '../middleware/authMiddleware.js';
 import cacheCatalogue from '../middleware/cacheCatalogue.js';
 import validateMiddleware from '../middleware/validateMiddleware.js';
 import validateObjectId from '../middleware/validateObjectId.js';
@@ -9,8 +11,8 @@ const productRoutes = Router();
 
 productRoutes.get('/', cacheCatalogue, validateMiddleware(productQuerySchema, 'query'), getProducts);
 productRoutes.get('/:id', validateObjectId(), getProductById);
-productRoutes.post('/', createProduct);
-productRoutes.patch('/:id', validateObjectId(), updateProduct);
-productRoutes.delete('/:id', validateObjectId(), deleteProduct);
+productRoutes.post('/', authMiddleware, adminMiddleware, createProduct);
+productRoutes.patch('/:id', authMiddleware, adminMiddleware, validateObjectId(), updateProduct);
+productRoutes.delete('/:id', authMiddleware, adminMiddleware, validateObjectId(), deleteProduct);
 
 export default productRoutes;
