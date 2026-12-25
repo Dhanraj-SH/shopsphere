@@ -22,6 +22,7 @@ The API runs on `http://localhost:3000` by default.
 | Endpoint | Method | Success | Purpose |
 |---|---|---:|---|
 | `/api/health` | GET | 200 | API liveness check |
+| `/api/auth/me` | GET | 200 | Get the authenticated current user |
 | `/api/products` | GET | 200 | Search, filter, sort, and paginate active products |
 | `/api/products/:id` | GET | 200 | Get an active product |
 | `/api/products` | POST | 201 | Create a product |

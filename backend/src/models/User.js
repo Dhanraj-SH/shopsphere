@@ -53,6 +53,10 @@ userSchema.statics.findByEmailWithPassword = function (email) {
     return this.findOne({ email: email.toLowerCase().trim() }).select('+password');
 };
 
+userSchema.statics.getUserById = function (userId) {
+    return this.findById(userId);
+};
+
 userSchema.statics.createUser = function (name, email, password) {
     return this.create({
         name,
