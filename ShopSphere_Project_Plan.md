@@ -639,7 +639,7 @@ Each week ends with a **deliverable**, a **Git commit/tag**, and passing **exit 
 | **Backend concepts:** JWT expiry and why tokens cannot be "un-issued"; identical error for wrong email and wrong password (no account enumeration); bcrypt cost factor | |
 
 **Deliverable:** Register, login, protected routes, admin-only product writes.
-**Exit checks:** [ ] Hash stored, never plain text. [ ] Duplicate email rejected (index-backed). [ ] Missing, malformed, invalid, expired token → 401. [ ] Customer on admin route → 403. [ ] Secrets not committed.
+**Exit checks:** [x] Hash stored, never plain text. [x] Duplicate email rejected (index-backed). [x] Missing, malformed, invalid, expired token → 401. [x] Customer on admin route → 403. [x] Secrets not committed.
 
 #### Week 5: Validation and security hardening
 
@@ -826,7 +826,7 @@ Each week ends with a **deliverable**, a **Git commit/tag**, and passing **exit 
 - [x] Week 1: Setup, Express foundation, DB design
 - [ ] Week 2: MongoDB, Mongoose, utilities, product CRUD
 - [x] Week 3: Search, filters, sorting, pagination
-- [ ] Week 4: Authentication and authorization
+- [x] Week 4: Authentication and authorization
 - [ ] Week 5: Validation and security
 - [ ] Week 6: Frontend foundation and catalogue
 - [ ] Week 7: Frontend authentication
