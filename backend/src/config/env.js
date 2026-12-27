@@ -5,7 +5,8 @@ const envSchema = z.object({
     PORT: z.coerce.number().int().positive(),
     MONGO_URI: z.string().min(1),
     JWT_SECRET: z.string().min(32),
-    JWT_EXPIRES_IN: z.string().default('1d')
+    JWT_EXPIRES_IN: z.string().default('1d'),
+    CORS_ORIGIN: z.string().trim().min(1).default('http://localhost:5173')
 });
 
 const parsed = envSchema.safeParse(process.env);

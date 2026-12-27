@@ -9,7 +9,7 @@ const productQuerySchema = z.object({
     sort: z.enum(['price_asc', 'price_desc', 'newest']).default('newest'),
     page: z.coerce.number().int().positive().default(1),
     limit: z.coerce.number().int().positive().max(100).default(12)
-}).refine(
+}).strict().refine(
     (filters) => filters.minPrice === undefined
         || filters.maxPrice === undefined
         || filters.minPrice <= filters.maxPrice,
